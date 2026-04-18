@@ -1,0 +1,148 @@
+{
+    "Title": "My Day on Campus",
+    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
+    "InitialLocation": "John R. Lewis",
+    "Locations": {
+        "John R. Lewis": {
+            "Body": "This is John R. Lewis College. The pathways are busy and you spot a student ID on the ground.",
+            "Item": {
+                "Name": "student ID",
+                "TakeMessage": "You pick up the student ID. This might be useful later."
+            },
+            "Choices": [
+                {
+                    "Text": "North",
+                    "Target": "Merrill"
+                },
+                {
+                    "Text": "South",
+                    "Target": "Kresge"
+                }
+            ]
+        },
+        "Merrill": {
+            "Body": "This is Merrill College. It feels quiet here, with trees and a nice view of campus. There is a strange campus power button mounted on a wall.",
+            "Mechanism": {
+                "Type": "button",
+                "ActionText": "Press the power button",
+                "Message": "Somewhere in the distance, you hear machinery hum to life."
+            },
+            "Choices": [
+                {
+                    "Text": "South",
+                    "Target": "John R. Lewis"
+                },
+                {
+                    "Text": "North",
+                    "Target": "Crown"
+                }
+            ]
+        },
+        "Crown": {
+            "Body": "This is Crown College. The hill is steep, but the view makes it worth it. A locked display case sits near the path.",
+            "Mechanism": {
+                "Type": "case",
+                "ActionText": "Try to open the display case",
+                "FailMessage": "The case will not open yet. It seems to need power, protection for your hand, and some clue about how it works."
+            },
+            "PuzzleReward": {
+                "Name": "lost notebook",
+                "ActionText": "Take the lost notebook",
+                "TakeMessage": "You pull the notebook from the opened case. Puzzle solved.",
+                "LockedMessage": "The notebook is trapped inside the closed case."
+            },
+            "Choices": [
+                {
+                    "Text": "South",
+                    "Target": "Merrill"
+                }
+            ]
+        },
+        "Kresge": {
+            "Body": "This is Kresge College, lots of nice trees.",
+            "Choices": [
+                {
+                    "Text": "North",
+                    "Target": "John R. Lewis"
+                },
+                {
+                    "Text": "South",
+                    "Target": "Porter"
+                }
+            ]
+        },
+        "Porter": {
+            "Body": "This is Porter College, the trees are nice here too. There's an old radio sitting on a bench.",
+            "Mechanism": {
+                "Type": "radio",
+                "ActionText": "Turn on the radio",
+                "Messages": [
+                    "A crackly voice says: 'Maintenance warning: the Crown display case can only be opened safely with a glove after power has been restored.'",
+                    "Static fills the air, then: 'Power relay for the Crown case is routed through Merrill.'",
+                    "You hear faint music before a voice says: 'Do not touch the Crown case with bare hands.'"
+                ]
+            },
+            "Choices": [
+                {
+                    "Text": "North",
+                    "Target": "Kresge"
+                },
+                {
+                    "Text": "South",
+                    "Target": "Rachel Carson"
+                }
+            ]
+        },
+        "Rachel Carson": {
+            "Body": "Rachel Carson College, more sun and fewer trees. Someone left a maintenance glove on a bench.",
+            "Item": {
+                "Name": "maintenance glove",
+                "TakeMessage": "You take the glove. It looks thick enough to handle something delicate."
+            },
+            "Choices": [
+                {
+                    "Text": "North",
+                    "Target": "Porter"
+                },
+                {
+                    "Text": "South",
+                    "Target": "Oakes"
+                }
+            ]
+        },
+        "Oakes": {
+            "Body": "Oakes College, even the buildings have tree bark on them. A locked gate blocks the path south.",
+            "Choices": [
+                {
+                    "Text": "North",
+                    "Target": "Rachel Carson"
+                },
+                {
+                    "Text": "South",
+                    "Target": "Beyond",
+                    "Locked": true,
+                    "KeyItem": "student ID",
+                    "LockMessage": "The gate scanner flashes red. You need a student ID to get through."
+                }
+            ]
+        },
+        "Beyond": {
+            "Body": "You step into a strange circular plaza. The paths seem to spin around you.",
+            "Carousel": true,
+            "Choices": [
+                {
+                    "Text": "North",
+                    "Target": "Porter"
+                },
+                {
+                    "Text": "East",
+                    "Target": "Merrill"
+                },
+                {
+                    "Text": "West",
+                    "Target": "Kresge"
+                }
+            ]
+        }
+    }
+}
